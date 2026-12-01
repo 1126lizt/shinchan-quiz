@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF7F0">
+<title>在蜡笔小新里，你是哪个角色？</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --cream:#FFF7F0;
+  --pink:#FFE1E9;
+  --pink2:#FFC9D7;
+  --pink3:#FFD3DE;
+  --coral:#FF6F87;
+  --coral-d:#E8506A;
+  --ink:#4A3A3F;
+  --ink2:#6E585E;
+  --muted:#A89AA0;
+  --line:rgba(74,58,63,.1);
+  --shadow:0 6px 0 #FFE1E9, 0 18px 34px -20px rgba(255,111,135,.55);
+}
+html{scroll-behavior:smooth}
+html,body{min-height:100%}
+body{
+  background:var(--cream);
+  background-image:radial-gradient(circle at 1px 1px, rgba(255,143,168,.14) 1px, transparent 0);
+  background-size:22px 22px;
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Yuanti SC",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;
+  padding:26px 16px 70px;
+  position:relative;
+  overflow-x:hidden;
+}
+/* 背景：缓慢流动的暖光 + 细颗粒（无任何角色贴图） */
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ambient i{position:absolute;display:block;border-radius:50%;filter:blur(44px)}
+.ambient .b1{width:54vmax;height:54vmax;left:-24vmax;top:-20vmax;background:radial-gradient(circle at 50% 50%,rgba(255,198,212,.95),rgba(255,198,212,0) 68%);animation:drift1 26s ease-in-out infinite}
+.ambient .b2{width:42vmax;height:42vmax;right:-18vmax;top:4vmax;background:radial-gradient(circle at 50% 50%,rgba(255,228,192,.95),rgba(255,228,192,0) 66%);animation:drift2 32s ease-in-out infinite}
+.ambient .b3{width:48vmax;height:48vmax;left:-16vmax;bottom:-22vmax;background:radial-gradient(circle at 50% 50%,rgba(255,209,221,.9),rgba(255,209,221,0) 68%);animation:drift3 36s ease-in-out infinite}
+.ambient .b4{width:34vmax;height:34vmax;right:-12vmax;bottom:-10vmax;background:radial-gradient(circle at 50% 50%,rgba(255,224,199,.8),rgba(255,224,199,0) 66%);animation:drift2 29s ease-in-out infinite reverse}
+@keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(5vmax,6vmax,0) scale(1.1)}}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.06)}50%{transform:translate3d(-6vmax,4vmax,0) scale(.94)}}
+@keyframes drift3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vmax,-5vmax,0) scale(1.12)}}
+.ambient .grain{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.11'/></svg>")}
+@media (prefers-reduced-motion:reduce){.ambient i{animation:none!important}}
+
+.shell{width:100%;max-width:520px;min-width:0;position:relative;z-index:1}
+
+.brand{display:flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.13em;color:var(--muted);margin-bottom:30px}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,111,135,.16)}
+.brand .ver{margin-left:auto;letter-spacing:.06em;border:1.5px solid var(--pink3);padding:2px 9px;border-radius:99px;font-size:10px;color:#C98FA0;background:#FFFDFC}
+
+.screen{display:block}
+#s-intro{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 150px)}
+#s-intro .eyebrow,#s-intro h1,#s-intro .lead,#s-intro .roster-note,#s-intro .fine{align-self:center;max-width:100%}
+.hidden{display:none !important}
+
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.2em;color:#E8506A;font-weight:700;background:#FFEDF2;padding:6px 13px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(31px,8.6vw,42px);line-height:1.34;font-weight:800;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--coral-d);position:relative;display:inline-block}
+h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:10px;background:rgba(255,201,215,.75);border-radius:6px;z-index:-1}
+.lead{margin-top:16px;font-size:14.5px;line-height:1.8;color:var(--ink2);opacity:.85}
+
+.roster{position:relative;height:37px;margin:26px 0 24px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.roster-track{position:absolute;left:0;top:0;display:flex;gap:8px;width:max-content;animation:marquee 46s linear infinite}
+.roster:hover .roster-track{animation-play-state:paused}
+.chip{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12.5px;font-weight:700;color:#5C484E;
+  padding:8px 13px;border-radius:99px;background:#FFFDFC;border:1.5px solid #FFDDE5;box-shadow:0 2px 0 #FFF0F3;
+  font-family:inherit;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
+.chip:hover,.chip:focus-visible{border-color:#FFB4C6;box-shadow:0 3px 0 #FFDCE6;transform:translateY(-1px);outline:none}
+.chip:active{transform:translateY(1px);box-shadow:0 1px 0 #FFE3EA}
+.chip b{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#E8506A;background:#FFEDF2;padding:2px 6px;border-radius:6px}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.roster-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+.roster-note{font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-align:center;margin:26px 0 10px;font-weight:600}
+
+/* 角色小档案弹层 */
+.char-modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(74,44,54,.42);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.cm-card{position:relative;width:min(430px,100%);max-height:86vh;overflow:auto;padding:20px 18px 18px;
+  background:#FFFDFC;border:2.5px solid var(--pink3);border-radius:28px;
+  box-shadow:0 28px 64px -22px rgba(120,50,70,.55);animation:popIn .26s cubic-bezier(.2,.85,.25,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.cm-close{position:absolute;right:12px;top:10px;width:30px;height:30px;border:none;border-radius:50%;
+  background:#FFEDF2;color:#C4516B;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+.cm-top{display:flex;align-items:center;gap:13px;padding-right:26px}
+.cm-face{flex:0 0 92px;width:92px;height:92px;border-radius:26px;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,#FFF,#FFE9EF 75%);border:2px solid #FFDCE4;display:grid;place-items:center}
+.cm-face img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.cm-name{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.cm-tag{font-size:12px;line-height:1.55;color:#B4768A;margin-top:5px;font-weight:600}
+.cm-kws{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.cm-kws span{font-size:11.5px;font-weight:700;color:#C4516B;background:#FFEDF2;border-radius:99px;padding:5px 11px}
+.cm-desc{font-size:13.4px;line-height:1.88;color:var(--ink2);opacity:.9}
+.cm-rel{display:flex;gap:9px;margin-top:14px}
+.cm-rel>div{flex:1;background:#FFF6F9;border:1.5px solid #FFE1E9;border-radius:16px;padding:9px 11px}
+.cm-rel b{display:block;font-size:10.5px;color:#B08D99;letter-spacing:.1em;font-weight:700;margin-bottom:3px}
+.cm-rel span{font-size:13px;font-weight:800;color:var(--ink)}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:18px;
+  border:none;border-radius:99px;font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:.14em;
+  color:#fff;cursor:pointer;text-decoration:none;
+  background:linear-gradient(180deg,#FF8298,#F2607A);
+  box-shadow:0 5px 0 #D94D68, 0 16px 26px -14px rgba(232,80,106,.7);
+  transition:transform .14s ease, box-shadow .14s ease, filter .2s;
+}
+.btn:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 0 #D94D68, 0 20px 30px -14px rgba(232,80,106,.75)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D94D68}
+.btn-ghost{
+  width:100%;padding:16px;border:2px solid var(--pink3);border-radius:99px;background:#FFFDFC;
+  color:var(--ink2);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;letter-spacing:.1em;
+  box-shadow:0 4px 0 #FFE9EF;transition:.15s;
+}
+.btn-ghost:hover{border-color:var(--pink2);color:var(--ink)}
+.btn-ghost:active{transform:translateY(3px);box-shadow:none}
+.fine{margin-top:18px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+/* quiz */
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;min-height:22px}
+.link{background:none;border:none;font-family:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;padding:4px;transition:.2s;font-weight:600}
+.link:hover{color:var(--coral-d)}
+.link:disabled{opacity:.3;cursor:default}
+.counter{font-size:12.5px;color:var(--muted);letter-spacing:.08em;font-weight:600}
+.counter b{color:var(--coral-d);font-weight:800;font-size:15px}
+
+.progress{height:10px;background:#FFE9EF;border-radius:99px;overflow:hidden;margin-bottom:22px;box-shadow:inset 0 1px 3px rgba(232,80,106,.12)}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFB3C4,#FF6F87);transition:width .45s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px rgba(255,111,135,.5)}
+
+.qcard{
+  background:#FFFDFC;border:2.5px solid var(--pink3);border-radius:26px;
+  padding:26px 20px 22px;box-shadow:var(--shadow);position:relative;
+}
+.anim{animation:cardIn .4s cubic-bezier(.2,.85,.25,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+
+.qindex{font-size:11px;letter-spacing:.22em;color:#E8506A;font-weight:800;margin-bottom:12px}
+.qtext{font-size:clamp(18px,4.9vw,22px);line-height:1.62;font-weight:800;letter-spacing:-.2px;margin-bottom:22px}
+
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+  padding:14px 15px;background:#fff;border:2px solid #FFE4EA;border-radius:16px;
+  font-family:inherit;font-size:14.2px;line-height:1.55;color:var(--ink);
+  cursor:pointer;box-shadow:0 3px 0 #FFF0F3;
+  transition:border-color .16s, background .16s, transform .16s, box-shadow .16s;
+}
+.opt:hover{border-color:var(--pink2);transform:translateY(-1px);box-shadow:0 4px 0 #FFE4EA}
+.opt .k{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-weight:800;color:#E8506A;background:#FFEDF2;margin-top:1px;transition:.16s;
+}
+.opt.picked{background:linear-gradient(180deg,#FF8298,#F2607A);border-color:#F2607A;color:#fff;box-shadow:0 3px 0 #D94D68}
+.opt.picked .k{background:rgba(255,255,255,.9);color:#E8506A}
+
+/* result */
+.result-hero{text-align:center;padding:2px 0 0}
+.filecard{position:relative;overflow:hidden;text-align:left;background:#FFFDFC;border:2px solid #FFDDE5;border-radius:22px;
+  padding:14px 20px 18px;box-shadow:0 6px 0 #FFE9EF,0 22px 34px -24px rgba(232,80,106,.5);
+  animation:pop .6s cubic-bezier(.2,1.2,.4,1) both}
+.filecard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#FFB3C4,#FF6F87)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.18em;color:#C98FA0;font-weight:700;padding-left:6px}
+.fc-no{background:#FFEDF2;color:#E8506A;padding:3px 9px;border-radius:99px;letter-spacing:.1em}
+.fc-name{position:relative;z-index:1;font-size:31px;font-weight:800;letter-spacing:.06em;margin:15px 0 0;padding-left:6px}
+.fc-stamp{position:absolute;right:18px;top:46px;width:64px;height:64px;border:2px dashed rgba(232,80,106,.42);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-13deg);
+  font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.3;color:rgba(232,80,106,.6);pointer-events:none}
+@keyframes pop{from{opacity:0;transform:scale(.94) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.rtag{font-size:13.5px;color:var(--coral-d);margin-top:14px;font-weight:700;letter-spacing:.04em;line-height:1.6}
+
+.fit{margin:22px 0 6px;background:#FFFDFC;border:2px solid var(--pink3);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 #FFE9EF}
+.fit-row{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin-bottom:8px;font-weight:600}
+.fit-row b{color:var(--coral-d);font-size:16px;font-weight:800;letter-spacing:0}
+.fit-track{height:8px;background:#FFE9EF;border-radius:99px;overflow:hidden}
+.fit-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFC9D7,#FF6F87);transition:width 1s cubic-bezier(.4,0,.2,1)}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 18px;justify-content:center}
+.chips span{font-size:12px;padding:6px 13px;border-radius:99px;background:#FFEDF2;color:#D9506B;font-weight:700;border:1.5px solid #FFDDE5}
+
+.desc{font-size:14.5px;line-height:1.95;color:var(--ink2);text-align:justify}
+
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:20px 0 12px}
+.block{background:#FFFDFC;border:2px solid #E8F2E2;border-radius:18px;padding:15px 14px;box-shadow:0 4px 0 #F0F8EC}
+.block.danger{border-color:#FFE0E6;box-shadow:0 4px 0 #FFF0F3}
+.block h3{font-size:11.5px;letter-spacing:.14em;color:#7BA867;font-weight:800;margin-bottom:10px}
+.block.danger h3{color:#DE7186}
+.block ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.block li{font-size:13px;line-height:1.5;padding-left:12px;position:relative;color:var(--ink2)}
+.block li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#9CCB86}
+.block.danger li::before{background:#FFA3B5}
+
+.pairs{display:flex;flex-direction:column;gap:2px;background:#FFDDE5;border:2px solid #FFDDE5;border-radius:18px;overflow:hidden;margin-bottom:22px}
+.pair{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:#FFFDFC;font-size:12.5px}
+.pair span{color:var(--muted);letter-spacing:.06em;font-weight:600}
+.pair b{font-size:13px;font-weight:800;color:var(--ink)}
+
+.actions{display:flex;flex-direction:column;gap:10px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(74,58,63,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60;animation:fade .22s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-inner{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.modal-inner img{width:100%;border-radius:18px;display:block;box-shadow:0 26px 50px -18px rgba(0,0,0,.75)}
+.modal-actions{display:flex;gap:9px}
+.modal-actions .btn{padding:15px;font-size:14px;letter-spacing:.1em}
+.modal-actions .btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
+.modal-actions .btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+
+
+/* ===== 动态人物贴纸：仅 01 / 05 / 06 / 07 / 08 ===== */
+.sticker-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sticker{position:absolute;display:block;height:auto;opacity:.55;transform-origin:50% 88%;will-change:transform;
+  filter:drop-shadow(0 14px 18px rgba(232,80,106,.16)) drop-shadow(0 0 1px rgba(255,255,255,.95))}
+.s1{width:176px;left:calc(50% - 548px);top:8%;animation:swayA 5.6s ease-in-out -1.4s infinite}
+.s2{width:142px;left:calc(50% - 560px);bottom:7%;animation:swayB 6.4s ease-in-out -3.1s infinite}
+.s3{width:150px;right:calc(50% - 552px);top:17%;animation:swayB 5.1s ease-in-out -2.2s infinite}
+.s4{width:122px;right:calc(50% - 548px);bottom:10%;animation:swayA 6.8s ease-in-out -4.2s infinite}
+.s5{width:96px;left:calc(50% - 540px);top:47%;animation:swayB 7.2s ease-in-out -.8s infinite}
+@keyframes swayA{0%,100%{transform:rotate(-5deg) translateX(-3px)}50%{transform:rotate(5deg) translateX(4px)}}
+@keyframes swayB{0%,100%{transform:rotate(4deg) translateX(3px)}50%{transform:rotate(-6deg) translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.sticker{animation:none!important}}
+
+/* ===== 结果页人物档案 ===== */
+.filecard{text-align:center}
+.fc-top{padding-left:0}
+.portrait-stage{position:relative;width:218px;height:224px;margin:17px auto 2px;display:grid;place-items:center}
+.portrait-halo{position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(255,137,160,.34),rgba(255,201,215,.12) 48%,rgba(255,255,255,0) 72%);filter:blur(8px);animation:haloBreathe 3.4s ease-in-out infinite}
+.portrait-frame{position:relative;width:202px;height:202px;display:block;overflow:hidden;
+  border:2px solid #FFD0DB;border-radius:86px 86px 28px 28px;
+  background:radial-gradient(circle at 50% 32%,#FFF 0,#FFF7F8 48%,#FFEDF2 100%);
+  box-shadow:inset 0 0 0 7px rgba(255,255,255,.72),0 12px 24px -13px rgba(232,80,106,.55)}
+.portrait-frame::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(255,143,168,.38);border-radius:78px 78px 21px 21px;pointer-events:none}
+#rAvatar{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;
+  opacity:0;transform:translateY(9px) scale(.94);transition:opacity .5s ease,transform .62s cubic-bezier(.2,1.15,.35,1)}
+#rAvatar.lit{opacity:1;transform:none}
+.portrait-stage .spark{position:absolute;z-index:2;width:7px;height:7px;background:#FF94AA;border-radius:2px;transform:rotate(45deg);box-shadow:0 0 0 4px rgba(255,148,170,.1);animation:twinkle 2.6s ease-in-out infinite}
+.portrait-stage .sp-a{left:8px;top:49px}
+.portrait-stage .sp-b{right:5px;top:82px;width:5px;height:5px;animation-delay:-.8s}
+.portrait-stage .sp-c{right:22px;bottom:28px;width:6px;height:6px;animation-delay:-1.5s}
+@keyframes haloBreathe{0%,100%{opacity:.65;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes twinkle{0%,100%{opacity:.32;transform:rotate(45deg) scale(.72)}50%{opacity:1;transform:rotate(45deg) scale(1.18)}}
+.fc-name{padding-left:0;text-align:center;margin-top:13px}
+.fc-stamp{top:65px;right:13px;opacity:.72}
+.rtag{margin-top:11px}
+
+/* ===== 人格坐标 ===== */
+.traits-panel{margin:18px 0 16px;padding:17px 17px 16px;background:#FFFDFC;border:2px solid #FFDDE5;border-radius:20px;box-shadow:0 4px 0 #FFE9EF}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+.section-head h2{font-size:15px;letter-spacing:.08em;color:var(--ink);font-weight:800}
+.section-head span{font-size:10.5px;letter-spacing:.06em;color:var(--muted);font-weight:600;white-space:nowrap}
+.trait{display:grid;grid-template-columns:52px 1fr 34px;align-items:center;gap:10px;margin-top:11px}
+.trait:first-child{margin-top:0}
+.trait-name{font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:.04em}
+.trait-track{height:9px;background:#FFE9EF;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(232,80,106,.09)}
+.trait-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD0DB,#FF879E 58%,#F2607A);transition:width .9s cubic-bezier(.22,.8,.25,1);box-shadow:0 0 7px rgba(255,111,135,.3)}
+.trait-num{font-size:11px;color:#D57D91;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== 结论补全 ===== */
+.stories{display:flex;flex-direction:column;gap:10px;margin:16px 0 4px}
+.story{position:relative;padding:15px 16px 15px 49px;background:#FFFDFC;border:1.5px solid #FFE1E8;border-radius:17px;box-shadow:0 3px 0 #FFF0F3;text-align:left}
+.story .n{position:absolute;left:15px;top:15px;width:24px;height:24px;border-radius:8px;background:#FFEDF2;color:#D9506B;font-size:10px;font-weight:800;display:grid;place-items:center;letter-spacing:.04em}
+.story h3{font-size:12px;letter-spacing:.1em;color:#C46A7D;font-weight:800;margin-bottom:7px}
+.story p{font-size:13.5px;line-height:1.85;color:var(--ink2);text-align:justify}
+.pair{display:block;padding:14px 16px}
+.pair-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pair p{font-size:11.5px;line-height:1.7;color:#9A878E;margin-top:5px}
+.pair b{white-space:nowrap}
+
+@media(max-width:640px){
+  .sticker{opacity:.36}
+  .s1{width:91px;left:-19px;top:7%}
+  .s2{width:77px;left:-13px;bottom:6%}
+  .s3{width:83px;right:-18px;top:17%}
+  .s4{width:67px;right:-21px;bottom:12%}
+  .s5{width:57px;left:3px;top:47%}
+}
+
+@media(max-width:400px){
+  .twocol{grid-template-columns:1fr}
+  .filecard{padding:13px 16px 16px}
+  .fc-name{font-size:27px}
+  .fc-stamp{width:52px;height:52px;right:10px;top:61px;font-size:8.5px;opacity:.56}
+  .portrait-stage{width:194px;height:201px;margin-top:13px}
+  .portrait-frame{width:182px;height:182px;border-radius:78px 78px 25px 25px}
+  #rAvatar{width:100%;height:100%}
+  .traits-panel{padding:15px 13px}
+  .trait{grid-template-columns:50px 1fr 32px;gap:8px}
+  .qcard{padding:22px 15px 18px}
+  .opt{font-size:13.6px;padding:12px 13px}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="grain"></span></div>
+<div class="sticker-layer" aria-hidden="true">
+  <img class="sticker s1" alt=""><img class="sticker s2" alt=""><img class="sticker s3" alt=""><img class="sticker s4" alt=""><img class="sticker s5" alt="">
+</div>
+
+<div class="shell">
+  <header class="brand">
+    <span class="dot"></span>
+    <span>春日部 · 人格档案</span>
+    <span class="ver">第 2 版</span>
+  </header>
+
+  <main>
+    <section class="screen" id="s-intro">
+      <p class="eyebrow">蜡笔小新 × 角色档案</p>
+      <h1>在蜡笔小新里，<br><em>你是哪个角色？</em></h1>
+      <p class="lead">春日部每天都有小事在发生。<br>别想太久，第一反应最准。</p>
+      <p class="roster-note">点 一 下 角 色 · 看 看 他 们 是 谁</p>
+      <div class="roster"><div class="roster-track" id="rosterTrack"></div></div>
+      <button class="btn" id="start">开 始 测 试</button>
+      <p class="fine">娱乐向测试 · 结果仅供开心 · 与官方无关</p>
+    </section>
+
+    <section class="screen hidden" id="s-quiz">
+      <div class="quiz-top">
+        <button class="link" id="back">← 上一题</button>
+        <span class="counter"><b id="qnum">01</b></span>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="qcard" id="qcard">
+        <p class="qindex" id="qindex">Q 01</p>
+        <h2 class="qtext" id="qtext"></h2>
+        <div class="options" id="options"></div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="s-result">
+      <div class="result-hero">
+        <div class="filecard" id="rCard">
+          <div class="fc-top"><span class="fc-no" id="rNo">档案 01</span><span>春日部 · 人格档案</span></div>
+          <div class="portrait-stage">
+            <span class="portrait-halo"></span><span class="spark sp-a"></span><span class="spark sp-b"></span><span class="spark sp-c"></span>
+            <div class="portrait-frame"><img id="rAvatar" alt=""></div>
+          </div>
+          <div class="fc-name" id="rName">野原新之助</div>
+          <div class="fc-stamp">已<br>归<br>档</div>
+        </div>
+        <div class="rtag" id="rTag">「5 岁的哲学家」</div>
+      </div>
+      <div class="fit">
+        <div class="fit-row"><span>和这个角色的相似度</span><b id="rFit">92%</b></div>
+        <div class="fit-track"><i id="rFitBar"></i></div>
+      </div>
+      <div class="chips" id="rChips"></div>
+      <p class="desc" id="rDesc"></p>
+      <section class="traits-panel">
+        <div class="section-head"><h2>你的人格坐标</h2><span>越靠右，这项特质越突出</span></div>
+        <div id="rTraits"></div>
+      </section>
+      <div class="stories">
+        <article class="story"><span class="n">01</span><h3>你是这样生活的</h3><p id="rInner"></p></article>
+        <article class="story"><span class="n">02</span><h3>你在关系里的样子</h3><p id="rSocial"></p></article>
+        <article class="story"><span class="n">03</span><h3>给你的小提醒</h3><p id="rGrowth"></p></article>
+      </div>
+      <div class="twocol">
+        <div class="block"><h3>你的优势</h3><ul id="rGood"></ul></div>
+        <div class="block danger"><h3>你的雷点</h3><ul id="rBad"></ul></div>
+      </div>
+      <div class="pairs">
+        <div class="pair"><div class="pair-top"><span>最合得来</span><b id="rMate"></b></div><p id="rMateNote"></p></div>
+        <div class="pair"><div class="pair-top"><span>最容易吵起来</span><b id="rRival"></b></div><p id="rRivalNote"></p></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="share">生成分享卡</button>
+        <button class="btn-ghost" id="again">再测一次</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-inner">
+    <img id="cardImg" alt="分享卡">
+    <div class="modal-actions">
+      <a class="btn" id="download" download="春日部人格档案.png">保存图片</a>
+      <button class="btn-ghost" id="closeModal">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="char-modal hidden" id="charModal">
+  <div class="cm-card" role="dialog" aria-modal="true" aria-labelledby="cmName">
+    <button class="cm-close" id="cmClose" aria-label="关闭">&times;</button>
+    <div class="cm-top">
+      <div class="cm-face"><img id="cmImg" alt=""></div>
+      <div>
+        <div class="cm-name" id="cmName"></div>
+        <div class="cm-tag" id="cmTag"></div>
+      </div>
+    </div>
+    <div class="cm-kws" id="cmKws"></div>
+    <p class="cm-desc" id="cmDesc"></p>
+    <div class="cm-rel">
+      <div><b>最合得来</b><span id="cmMate"></span></div>
+      <div><b>最容易吵起来</b><span id="cmRival"></span></div>
+    </div>
+  </div>
+</div>
+<script src="assets/portraits.js"></script>
+<script src="assets/avatars.js"></script>
+<script>
+/* ============ 角色数据：16 人 ↔ 16 型，一人一格 ============ */
+const CHARS = {
+xiaoxin:{name:"野原新之助",code:5,tag:"5 岁的哲学家，春日部第一厚脸皮",
+  kws:["脑洞清奇","嘴炮无敌","关键时刻超靠谱"],
+  desc:"他是全家公认的麻烦制造机，但他从不按规矩思考。他能把任何场合变成自己的舞台，也能用一句「为什么大人可以熬夜，小孩不行」把大人问到哑口无言。他不守规矩，却极会读空气：谁不开心、谁需要被哄，他比谁都清楚。满脑子新点子，嘴上从不服输，心里却装着所有人——所以麻烦总找他，大家又都离不开他。",
+  good:["临场反应快","共情能力强","永远有办法"],bad:["坐不住","不守规矩","话说太直"],
+  mate:"风间彻",rival:"野原美伢",
+},
+mei:{name:"野原美伢",code:11,tag:"野原家的 CEO，也是最大的暴脾气",
+  kws:["精打细算","刀子嘴豆腐心","爱面子"],
+  desc:"她掌管全家财政，会为了超市特价跑三个地方，也会因为广志藏私房钱当场炸毛。她在意邻居怎么看她、在意孩子在外面有没有丢人——她的情绪和整张家庭关系网绑在一起。每件小事她都记得清清楚楚，包括三年前你欠她的那顿午饭。",
+  good:["会照顾人","办事靠谱","关键时刻顶得住"],bad:["爱唠叨","控制欲强","容易被情绪带走"],
+  mate:"野原广志",rival:"野原新之助",
+},
+guangzhi:{name:"野原广志",code:14,tag:"全家的经济支柱，也是最容易被整的那个",
+  kws:["踏实","老实","小确幸"],
+  desc:"每天挤电车上班、被上司骂、回家还要被儿子整。他不浪漫、不会说好听的话，但工资卡上交、房贷照还、周末还带孩子去公园。他把日子过得极其稳定，也本能地抗拒新东西——比如小新说要养一只大象。",
+  good:["责任感","抗压","说到做到"],bad:["固执","不善表达","容易被套路"],
+  mate:"野原美伢",rival:"野原新之助",
+},
+kui:{name:"野原向日葵",code:7,tag:"婴儿界的谈判专家",
+  kws:["精明","见到亮闪闪就挪不开眼","天生会演"],
+  desc:"别看她才几个月大，看到钞票、钻石和帅哥时的反应速度，全家没人比得上。她会用假哭换零食、用可爱换抱抱。她对眼前的刺激极其敏感，也很早就学会了算计，还精准地知道该对谁笑。",
+  good:["反应快","目标明确","不内耗"],bad:["物质欲强","没耐心","翻脸比翻书快"],
+  mate:"野原新之助",rival:"野原美伢",
+},
+xiaobai:{name:"小白",code:10,tag:"不会说话，但全家最懂事的那一个",
+  kws:["忠诚","随叫随到","默默付出"],
+  desc:"它被小新当马骑、被当枕头、被画上眉毛，也从不生气。它会自己收玩具、会在下雨天叼着伞去接人、会在全家吵架时安静地坐在中间。它记得每个人的事，也愿意为每个人做点什么——从不邀功，也从不缺席。",
+  good:["忠诚","体贴","情绪稳定"],bad:["不会拒绝","太隐忍","容易被忽略"],
+  mate:"野原新之助",rival:"隔壁的猫",
+},
+kazama:{name:"风间彻",code:13,tag:"5 岁就开始规划人生的男人",
+  kws:["精英意识","要强","嘴硬心软"],
+  desc:"他要上最好的小学、要当班长、要在运动会上拿第一。他嘴上嫌弃小新「太丢人」，但每次小新出事，第一个冲上去的也是他。极强的目标感让他一路往前冲，也让他常常分不清「我想要什么」和「我应该优秀」。",
+  good:["目标感","执行力","领导力"],bad:["好面子","爱较劲","不会示弱"],
+  mate:"野原新之助",rival:"野原新之助",
+},
+nini:{name:"樱田妮妮",code:15,tag:"过家家界的独裁导演",
+  kws:["表面乖巧","控制欲","兔子玩偶"],
+  desc:"在大人面前她是乖巧的好孩子，但在「过家家」里，她是绝对的女王——剧本她写、角色她分、谁演不好她当场翻脸。她平时把情绪压得很好，压不住的时候，那只兔子玩偶就替她出场。她用规则和指挥，盖住真实的情绪。",
+  good:["组织力","有主见","办事有条理"],bad:["控制欲强","压抑情绪","翻脸快"],
+  mate:"佐藤正男",rival:"野原新之助",
+},
+masao:{name:"佐藤正男",code:0,tag:"心里住着一个想变强的自己",
+  kws:["胆小","爱哭","温柔"],
+  desc:"他是被使唤的那个、被吓哭的那个、被留在最后的那个。但他会在小新被孤立时默默站过去，会为一朵被踩坏的花难过，会在心里一遍遍幻想自己变成英雄。他心里有一个极柔软、极私密的世界，只是很少让人看见。",
+  good:["善良","共情","内心丰富"],bad:["胆小","回避冲突","容易自我否定"],
+  mate:"野原新之助",rival:"樱田妮妮",
+},
+adai:{name:"阿呆",code:4,tag:"沉默的哲学家，鼻涕是本体",
+  kws:["面瘫","语出惊人","动手能力强"],
+  desc:"他一天说不了几句话，但每次开口都能把所有人噎住（「人为什么要上学？因为要长大。那长大以后呢？」）。他随身带着「宝物」——通常是一块石头，能用纸箱做出各种东西。他在自己的逻辑世界里自洽运转，不太会表达感情，但他一直都在。",
+  good:["独立思考","专注","靠得住"],bad:["不爱表达","活在自己世界","反应慢半拍"],
+  mate:"野原新之助",rival:"樱田妮妮",
+},
+encho:{name:"园长先生",code:6,tag:"长着黑道脸的好人",
+  kws:["面恶心善","沉默","关键时刻靠得住"],
+  desc:"所有小朋友第一次见他都会被吓哭——直到发现他会蹲下来给人系鞋带。他不擅长说漂亮话，但幼儿园的设备坏了他会修、孩子走丢了他第一个冲出去。他是个「用行动说话」的实干派，情绪对他来说基本是玄学。",
+  good:["冷静","靠谱","动手能力强"],bad:["不善表达","容易被误解","太闷"],
+  mate:"吉永绿",rival:"松坂梅",
+},
+yoshinaga:{name:"吉永绿",code:9,tag:"天生就该当老师的人",
+  kws:["温柔","有理想","容易被感动"],
+  desc:"她相信每个孩子本质上都是好的，会在小新闯祸之后先问「你是不是有什么想说的」。她容易被感动，也容易相信别人——所以经常被骗。她天然把「孩子们的感受」放在第一位，对「教育该是什么样」有一套固执的理想。",
+  good:["温暖","有感染力","会鼓励人"],bad:["太天真","容易被利用","情绪易被带走"],
+  mate:"园长先生",rival:"松坂梅",
+},
+ageo:{name:"上尾真澄",code:8,tag:"摘下眼镜的另一个人",
+  kws:["害羞","双重人格","观察力强"],
+  desc:"平时她说话小声、走路会撞到门、被学生一问就脸红。但摘下眼镜之后，她会变成另一个人——自信、直接、甚至有点凶。她内心有一个极其完整的自我，只是平时被礼貌和羞怯牢牢盖住。",
+  good:["洞察力","有原则","温柔而坚定"],bad:["表里不一","容易内耗","不擅长社交"],
+  mate:"园长先生",rival:"松坂梅",
+},
+matsuzaka:{name:"松坂梅",code:3,tag:"恋爱和面子，一个都不能少",
+  kws:["爱美","恋爱脑","嘴硬"],
+  desc:"她把工资全花在化妆品和相亲上，每次都说「这次一定是真命天子」，然后被现实打脸。她对小朋友其实很好，只是嘴上不承认。她活在当下、爱美、爱热闹，对「我到底想要什么」有强烈的直觉，只是常常被冲动带跑。",
+  good:["热情","真实","有生活情趣"],bad:["冲动","太爱面子","情绪起伏大"],
+  mate:"吉永绿",rival:"吉永绿",
+},
+grandpa:{name:"野原银之介",code:1,tag:"退休了，但没打算消停",
+  kws:["老顽童","自来熟","浪漫主义"],
+  desc:"他会突然出现在儿子家门口，带着一堆土特产和一堆馊主意。他见谁都能聊、见美女就搭讪、见新鲜事就想试。他到了这个年纪还保持着对新事物的好奇，也活得比谁都忠于自己——哪怕全家都拦着他。",
+  good:["乐观","有趣","不记仇"],bad:["不靠谱","太随性","常给家里添乱"],
+  mate:"野原新之助",rival:"野原美伢",
+},
+grandma:{name:"野原鹤",code:2,tag:"安静地爱着这个家",
+  kws:["温柔","不评判","手艺好"],
+  desc:"她话不多，但每次来都会做一桌好菜。她不插手儿子家的争吵，只是安静地看着，偶尔说一句「先吃饭吧」。她有极强的内在标准，但从不用它去要求别人——这大概是最难得的温柔。",
+  good:["温柔","包容","情绪稳定"],bad:["太沉默","容易委屈自己","不主动表达"],
+  mate:"野原银之介",rival:"无",
+},
+ai:{name:"酢乙女爱",code:12,tag:"幼儿园里的战略家",
+  kws:["早熟","深情","有规划"],
+  desc:"她是大小姐，却偏偏喜欢上了小新。为了接近他，她会设计一整套计划、调动所有资源、甚至研究他的每一个喜好。她对全世界都礼貌而疏离，只对一个人露出真心——她看得很远、想到就去做，也只忠于自己的选择。",
+  good:["有远见","执行力强","专一"],bad:["高傲","不擅长示弱","过于算计"],
+  mate:"野原新之助",rival:"风间彻",
+},
+};
+
+/* ============ 角色补全：生活、关系与成长 ============ */
+const PROFILE = {
+xiaoxin:{
+  inner:"他的内驱力来自好奇心和「我想试试看」。规则、奖励、别人怎么评价，都排在“这件事会不会好玩”后面；越是没人做过的事，他越来劲。",
+  social:"他在关系里像个不请自来的小太阳：会直接贴上来、逗你笑，也会在你难过时突然安静下来。表达喜欢的方式是分享、恶作剧，以及把最好的那一口留给你。",
+  growth:"他的聪明常常赢在临场，也容易输在没有收尾。学会在看穿别人之后给人留台阶、在玩够之后把事做完，他会从“麻烦制造机”升级成真正让人安心的那一个。",
+  mateNote:"风间的认真替他兜底，他的松弛又帮风间松绑，两个人刚好把彼此从极端拉回来。",
+  rivalNote:"美伢要秩序，他要即兴；一个越催，另一个越会钻空子，所以家里最响的战争总在他们之间。"
+},
+mei:{
+  inner:"她要的是“这个家不能乱”和“我做的事得被看见”。高压来自责任，不是讨厌谁；预算、日程、面子，都是她维持安全感的方式。",
+  social:"她关心人的方式是管：问你去哪、催你吃饭、替你准备好东西。嘴上嫌弃得厉害，真出事时却总是第一个站出来收拾。",
+  growth:"她需要练习把“我来”换成“你来试试”，也把委屈和需求说在前面。少一点事后爆炸，多一点提前商量，她的温柔会更容易被接住。",
+  mateNote:"广志的稳定接得住她的急，她的精明也把这个家撑得井井有条，是典型的互补搭档。",
+  rivalNote:"小新专挑她最在意的规矩和面子下手；她越认真，他越好玩，冲突几乎是必然的。"
+},
+guangzhi:{
+  inner:"他追求的是“日子稳稳地过下去”。不一定轰轰烈烈，但房贷、工资、孩子的学费和周末的公园，就是他表达爱的方式。",
+  social:"他在关系里话不多，更多时候是用行动补位：加班、修东西、拎重物、在关键时刻站出来。被夸会不好意思，被套路又总学不会拒绝。",
+  growth:"他可以试着把“我没事”换成“我有点累”，把想要的和不想要的早点说清楚。稳定不等于沉默，偶尔主动制造一点新鲜感，也会让关系更有呼吸。",
+  mateNote:"美伢的果断补上他的慢半拍，他的稳定又托住她的情绪，两个人吵归吵，日子始终往前。",
+  rivalNote:"小新的不可预测正好击中他最怕的“计划被打乱”，所以他常常是家里最先崩溃的那个。"
+},
+kui:{
+  inner:"她追的是眼前的亮光：好吃的、好看的、被抱被夸。她不讲大道理，但对谁有资源、谁会被她逗笑，判断得又快又准。",
+  social:"她用可爱当通行证，用哭和笑切换局面。对喜欢的人会直接黏上去，对没兴趣的人则毫不掩饰地转头就走。",
+  growth:"她的直觉很值钱，但世界不只有“现在想要”。多一点等待、多一点换位，她可以从“会争取”长成“会经营”。",
+  mateNote:"小新和她一样行动优先、点子不断，两个人凑在一起，家里永远不会无聊。",
+  rivalNote:"美伢掌控着零食、出门和注意力，小葵最常争的，正是这些看得见的资源。"
+},
+xiaobai:{
+  inner:"它的核心不是“讨好”，而是“这是我的人，我要守着”。它不抢话、不邀功，却把每个人的习惯和情绪记得很清楚。",
+  social:"它是那种安静待在旁边、你回头一定在的关系。被使唤也不记仇，看到有人落单会主动靠近；它的爱几乎没有声音。",
+  growth:"它需要学会被看见，也需要学会拒绝。不是所有请求都必须答应，偶尔把需求说出来，不会让爱变少，反而会让关系更公平。",
+  mateNote:"小新给了它名字、游戏和一个家；它则用小新的方式陪着小新，一个闹，一个稳稳接住。",
+  rivalNote:"隔壁的猫代表它少有的领地意识——平时脾气再好，也有不能退让的边界。"
+},
+kazama:{
+  inner:"他要的是“我不能普通”。优秀、体面、被老师认可，是他给自己上的发条；停下来休息，反而会让他不安。",
+  social:"他在人群里像小大人：会组织、会提醒、会替大家着急。嘴上嫌小新丢人，实际最怕的是自己不被需要、不够好。",
+  growth:"他需要把“我考得好，所以我有价值”改成“我就算搞砸了，也值得被喜欢”。允许自己示弱、允许别人帮忙，他会轻松很多。",
+  mateNote:"小新的胡闹把他从标准答案里拽出来，他的认真又替小新守住底线，这对冤家其实非常互补。",
+  rivalNote:"小新最擅长的就是破坏他的计划、戳破他的体面；越在意，越容易被对方气得跳脚。"
+},
+nini:{
+  inner:"她需要掌控感，也需要被认真对待。过家家不是随便玩玩，而是她练习安排世界、确认自己重要的方式。",
+  social:"她在大人面前懂事、在同伴面前强势，情绪平时压得很稳，压不住时就让兔子玩偶替自己说狠话。她照顾人的方式，是把一切都安排妥当。",
+  growth:"她可以试着把“你按我说的做”换成“我想这样做，你觉得呢”。把真实情绪直接说出来，比用剧本控制别人更能换来真正的亲近。",
+  mateNote:"正男温和、配合，愿意进入她的剧本，也能接住她偶尔露出来的柔软。",
+  rivalNote:"小新从不按她的剧本走，还总能拆穿她的安排，这正好踩中她最受不了的失控感。"
+},
+masao:{
+  inner:"他最想要的是安全，也想成为“敢站出来的人”。心里其实有很多画面和英雄梦，只是每次轮到自己时，勇气总慢一步。",
+  social:"他不太会拒绝，容易被使唤，但共情是真的很强：谁被落下、谁在难过，他都看在眼里，也会用很笨拙的方式陪着。",
+  growth:"他不需要一夜变勇敢，只要每次多举起一次手、多说出一个“不”。当他不再把别人的评价当成判决，他心里的那个英雄就会慢慢走到台前。",
+  mateNote:"小新会把他拉进热闹里，也会在他被欺负时挡在前面；他则用温柔提醒小新，胡闹之外还有别人的感受。",
+  rivalNote:"妮妮习惯发号施令，他习惯照做；一旦被逼过头，积压的委屈就会以大哭或逃跑收场。"
+},
+adai:{
+  inner:"他活在自己的问题里：为什么、可不可以、如果换一种方法呢。别人眼里的“发呆”，其实是他脑子里的实验室。",
+  social:"他话少，但答应的事会做到；不擅长安慰，却会在你需要时默默坐在旁边。他的关系不靠热闹维持，靠的是一次次出现。",
+  growth:"他可以多解释一句自己的逻辑，也多主动发起一次邀请。不是每个人都听得懂沉默，把门开一条缝，他的世界才会被人看见。",
+  mateNote:"小新从不嫌他怪，还愿意陪他研究石头和纸箱；他则在小新最疯的时候，提供一种奇怪的稳定。",
+  rivalNote:"妮妮的社交剧本需要即时回应，而阿呆总慢半拍、不接招，这种错频最容易让她抓狂。"
+},
+encho:{
+  inner:"他的底色是责任：既然坐在这个位置，就要把人和事都护住。他不追求被喜欢，更在意“有没有做好”。",
+  social:"他不擅长寒暄，外表还容易吓到人，但修设备、找孩子、处理麻烦时，他永远在最前面。他的温柔要相处久了才看得见。",
+  growth:"他可以试着把关心说出口，也允许自己偶尔不坚强。不是所有事都要一个人扛，让同事和孩子看到真实的他，信任会更深。",
+  mateNote:"吉永绿负责把温暖说出来，他负责把温暖做出来；一个给孩子方向，一个给孩子安全。",
+  rivalNote:"松坂梅的高调恋爱和情绪起伏，常让他这种秩序派头疼，不过更多是无奈而不是敌意。"
+},
+yoshinaga:{
+  inner:"她真心相信孩子会长成好的样子，也相信认真对待别人会被认真回应。理想主义不是口号，是她每天做选择时的底色。",
+  social:"她会先问“你怎么了”，也愿意为别人多走一步。她的热情很能感染人，但边界感偏弱，常常把别人的问题背到自己身上。",
+  growth:"她需要保留善意，也学会判断谁值得。温柔不等于有求必应，先照顾好自己，才能更长久地照顾别人。",
+  mateNote:"园长先生把她的理想落到地面，她把园长的沉默翻译成温度，两个人是价值上的一致。",
+  rivalNote:"松坂梅更直接、更在意外在反馈，两种“怎样才算对人好”的答案，常让她们互相看不顺眼。"
+},
+ageo:{
+  inner:"她有一个非常完整的内在世界，只是平时被羞怯和礼貌挡在外面。她渴望被理解，又害怕被看见后失望。",
+  social:"不熟时她安静、容易紧张；一旦进入安全关系，她会变得直接、有主见，甚至有点强势。她的亲近是分层的，不会对所有人开放。",
+  growth:"她不必等“摘下眼镜”才做自己。把两面的自己慢慢接起来，在安全的人面前多说一点，她会发现真实并不会把人吓跑。",
+  mateNote:"园长先生安静、可靠、不逼她表演，这种稳定正好给她安全感，让她可以慢慢放下防备。",
+  rivalNote:"松坂梅外放、情绪浓、节奏快，会让她本能地想退后；她们不是坏人相遇，而是两种安全感方式撞车。"
+},
+matsuzaka:{
+  inner:"她想要被爱、被看见、被羡慕，也想证明自己值得更好的。恋爱和打扮不是肤浅，是她确认“我很好”的方式。",
+  social:"她热闹、直接、有生活气，喜欢一个人会很明显，不高兴也藏不住。对小朋友其实心软，只是嘴上绝不肯认。",
+  growth:"她可以把自我价值从“有没有人追”里拿出来一点。慢一点做决定、少一点为面子硬撑，她的热烈会更迷人，也更少受伤。",
+  mateNote:"吉永绿的稳定和真诚能接住她的情绪，她的鲜活也能把吉永绿从理想主义里拉回生活。",
+  rivalNote:"她们一个重感受、一个重体面，常在“怎样才算过得好”上暗暗较劲，但底层其实都渴望被认可。"
+},
+grandpa:{
+  inner:"他最怕的不是老，而是被规定“这个年纪该怎样”。新鲜事、漂亮人、热闹场合，都会让他确认自己还活着。",
+  social:"他自来熟、爱开玩笑，边界感很弱，常常热情过头。对喜欢的人会毫无保留，对家里的规矩则能绕就绕。",
+  growth:"他需要把自由和尊重放在一起：想做什么可以，但别把自己的快乐建在别人的收拾上。收一点边界，他的可爱会更长久。",
+  mateNote:"小新是另一个版本的他，两个人一拍即合；孙子的胡闹，正好替他完成那些不敢做的任性。",
+  rivalNote:"美伢是这个家秩序的守门人，他的突然造访和馊主意，几乎每次都精准踩在她的神经上。"
+},
+grandma:{
+  inner:"她的标准很清楚，却不拿来压人。她相信日子要好好过、饭要好好吃，爱一个人就把对方的生活照顾妥帖。",
+  social:"她话不多，习惯先观察再行动。家里吵得再凶，她也不急着站队，只用一顿饭、一句“先吃吧”把大家拉回来。",
+  growth:"她可以更早说出自己的需要，而不是总等别人发现。沉默是温柔，但偶尔明确表达“我也想被照顾”，并不会给谁添麻烦。",
+  mateNote:"银之介像一阵风，她像一块地；他带来新鲜和热闹，她让这个家始终有地方落脚。",
+  rivalNote:"她很少把谁当对手。真让她难受的，是家里长期冷战、谁也不肯先坐下吃饭。"
+},
+ai:{
+  inner:"她要的是“我认定的事，就要做到最好”。喜欢、目标、资源，她都会认真研究；她不怕投入，只怕局面不在自己掌控里。",
+  social:"她对外礼貌、得体、有距离，对真正喜欢的人却会主动设计相遇、记住细节、调动一切能用的资源。她的深情带着策略。",
+  growth:"她可以允许关系里有一点失控，也允许对方用他的方式回应。不是所有真心都要靠计划赢得，平等和松弛会让她的爱更自由。",
+  mateNote:"小新是唯一完全不按她剧本走的人，也正因如此，他让她第一次遇到无法计算的真心。",
+  rivalNote:"风间同样优秀、同样要赢，两个人很容易把彼此当成需要超越的对手，也很难不互相在意。"
+}
+};
+
+/* ============ 十项人格坐标 ============ */
+const TRAIT_NAMES = ["粘人","社交","能量","独立","规矩","敏感","表达","松弛","行动力","共情力"];
+const TRAITS = {
+xiaoxin:[18,92,95,62,12,46,98,96,84,76],
+mei:[70,72,78,54,74,86,74,38,82,76],
+guangzhi:[54,44,48,69,88,38,35,58,74,61],
+kui:[82,58,70,42,24,92,68,78,72,55],
+xiaobai:[38,32,42,78,80,66,18,90,61,98],
+kazama:[46,62,82,72,96,70,66,32,94,65],
+nini:[74,70,60,68,82,88,58,30,80,72],
+masao:[88,32,28,24,56,96,30,42,36,96],
+adai:[28,18,36,94,46,54,15,88,68,80],
+encho:[32,28,44,88,78,36,20,82,88,72],
+yoshinaga:[70,74,62,52,68,86,76,50,69,94],
+ageo:[58,26,40,78,76,82,44,48,66,83],
+matsuzaka:[82,84,82,42,54,88,83,45,71,72],
+grandpa:[32,89,90,78,18,35,88,94,83,66],
+grandma:[48,33,38,86,82,69,24,88,62,94],
+ai:[92,64,72,88,84,74,66,56,96,64]
+};
+
+/* ============ 30 道题：每题 4 选项，分值 ±2 / ±1 ============ */
+const QUESTIONS = [
+/* ---------- 第一组情景 ---------- */
+{d:0,q:"幼稚园要选「今日值日生」，老师说：谁想当？",o:[
+  ["我！先举手再说",2],["有人推我一把，我就上",1],["低头假装在找橡皮",-1],["心里狂念：千万别点我",-2]]},
+{d:0,q:"放学后，春日部防卫队在公园开会。",o:[
+  ["我负责喊人、分工、最后总结",2],["我出主意，谁去谁去我不管",1],["我坐着听，偶尔补一句",-1],["我站最外圈，等他们说完",-2]]},
+{d:0,q:"家里来了一群不太熟的亲戚。",o:[
+  ["躲在房间里，等他们走",-2],["主动表演，把全场逗笑",2],["打个招呼就回房间",-1],["被点名了就唱一首",1]]},
+{d:0,q:"商场抽奖，主持人举着话筒喊「还有没有人来」。",o:[
+  ["在旁边看别人抽",-1],["冲上去，顺便抢个话筒",2],["拉着同伴快走，人太多了",-2],["排个队试试手气",1]]},
+{d:0,q:"班上要选一个人上台发言。",o:[
+  ["我自愿，稿子现编",2],["最好别提我的名字",-2],["老师点我我就上",1],["我帮别人写稿，但我不上台",-1]]},
+{d:0,q:"周末本来打算在家躺一天，朋友突然喊你出门。",o:[
+  ["先问清楚有谁、去哪",-1],["立刻出门，躺着多浪费",2],["回一句「下次吧」，继续躺",-2],["犹豫三秒就答应",1]]},
+{d:0,q:"一桌人吃饭，突然冷场了。",o:[
+  ["我接话，把场子热起来",2],["我抛个话题试试",1],["等别人先开口",-1],["冷场正好，能安静吃饭",-2]]},
+{d:0,q:"电梯里遇到只见过一面的邻居。",o:[
+  ["假装看手机",-1],["主动打招呼，还能聊两句",2],["祈祷电梯快点到",-2],["点头笑一下",1]]},
+
+/* ---------- 第二组情景 ---------- */
+{d:1,q:"妈妈说「今晚吃咖喱」，你第一反应是——",o:[
+  ["是哪种咖喱？里面有土豆吗？",2],["好，那我去摆碗筷",1],["咖喱的颜色像上次海边的夕阳",-1],["如果世界上没有咖喱会怎样",-2]]},
+{d:1,q:"老师让大家画「我的家」。",o:[
+  ["一栋会飞的房子",-1],["连拖鞋摆在哪都画上",2],["一个住在外星的家",-2],["房子、烟囱、太阳",1]]},
+{d:1,q:"新买的玩具坏了。",o:[
+  ["先翻说明书，找保修卡",2],["想它是不是被施了魔法",-1],["拆开看看哪儿松了",1],["给它编一个「坏掉」的故事",-2]]},
+{d:1,q:"朋友讲了一个特别长的故事。",o:[
+  ["顺手把故事改得更离谱",-2],["一直追问「真的假的？然后呢」",2],["听着听着走神了",-1],["记住细节，回头讲给别人听",1]]},
+{d:1,q:"明天要去一个从没去过的地方。",o:[
+  ["先查路线、算好时间",2],["期待迷路，迷路才好玩",-2],["问清楚几点、在哪集合",1],["想想那地方长什么样",-1]]},
+{d:1,q:"走廊尽头有个奇怪的影子。",o:[
+  ["已经在脑内写完一个鬼故事",-2],["先确认是什么东西投的",2],["猜它像什么",-1],["打开灯看清楚",1]]},
+{d:1,q:"手工课作业。",o:[
+  ["一步一步照老师说的做",2],["先想概念，再想办法做出来",-1],["参考样例，稍微改改",1],["做着做着变成另一个东西",-2]]},
+{d:1,q:"大人说「等你长大就知道了」。",o:[
+  ["开始想象长大后的自己",-1],["那我现在记下来，以后问",2],["立刻编一个「长大以后」的剧本",-2],["哦，那算了",1]]},
+
+/* ---------- 第三组情景 ---------- */
+{d:2,q:"朋友考试没考好，哭了。",o:[
+  ["帮他分析错在哪、怎么补",2],["抱着他一起哭",-2],["说「下次会好的」，然后讲题",1],["陪他坐着，不说话",-1]]},
+{d:2,q:"小组作业，有人一直不干活。",o:[
+  ["心里难受，但不想撕破脸",-2],["直接说清楚分工，不行就告老师",2],["算了，我多做点",-1],["私下提醒他一次",1]]},
+{d:2,q:"妈妈买了件你觉得很难看的衣服，问你好看吗。",o:[
+  ["说实话，不好看",2],["说「还行吧」",-1],["说「超好看」，然后默默不穿",-2],["委婉地说有更合适的",1]]},
+{d:2,q:"电影结局，主角最后没能活下来。",o:[
+  ["分析这个结局合不合理",2],["难受了一晚上",-1],["觉得有点可惜",1],["哭到眼睛肿",-2]]},
+{d:2,q:"两个朋友吵架，都来找你说理。",o:[
+  ["谁都不想得罪",-1],["听完两边，指出谁的问题",2],["心疼他们两个",-2],["各让一步，帮他们找台阶",1]]},
+{d:2,q:"老师批评你，但你觉得自己委屈。",o:[
+  ["讲清楚事情经过和证据",2],["一开口就想哭",-2],["解释一句，看老师反应",1],["不说话，心里记着",-1]]},
+{d:2,q:"朋友说「我最近好累」。",o:[
+  ["说「我陪你聊会儿」",-1],["问具体哪里累，要不要调整作息",2],["说「我懂」，然后抱住他",-2],["说「那你早点睡」",1]]},
+
+/* ---------- 第四组情景 ---------- */
+{d:3,q:"暑假作业刚发下来。",o:[
+  ["先列计划，每天写多少",2],["先玩两天再说",-1],["最后三天通宵",-2],["先把简单的做完",1]]},
+{d:3,q:"出门前。",o:[
+  ["走到楼下再想",-1],["检查三遍：钥匙、钱包、手机",2],["到了地方才发现忘带",-2],["大致看一眼",1]]},
+{d:3,q:"你的房间。",o:[
+  ["每样东西都有固定位置",2],["找东西靠缘分",-2],["大致分区，偶尔乱",1],["乱，但我知道在哪",-1]]},
+{d:3,q:"计划好的周末，突然下雨了。",o:[
+  ["立刻启动备用计划",2],["那就随机应变",-1],["太好了，正好什么都不做",-2],["有点扫兴，但很快接受",1]]},
+{d:3,q:"做一件事之前。",o:[
+  ["先做了再说，错了再改",-2],["先想清楚每一步",2],["边做边想",-1],["先定个大方向",1]]},
+{d:3,q:"说好六点集合，朋友五点半说「改七点」。",o:[
+  ["我已经在路上了，很烦",2],["正好，我再躺一会儿",-1],["七点？那不如八点",-2],["那我去附近逛逛",1]]},
+{d:3,q:"去超市。",o:[
+  ["逛到哪买到哪",-1],["列好清单，按清单买",2],["常常买回一堆没想买的",-2],["想好大概买什么",1]]}
+];
+/* ============ 核心逻辑 ============ */
+const TYPE_ORDER = ["masao","grandpa","grandma","matsuzaka","adai","xiaoxin","encho","kui",
+  "ageo","yoshinaga","xiaobai","mei","ai","kazama","guangzhi","nini"];
+
+let idx = 0, answers = [], locked = false, last = null;
+
+function $(id){ return document.getElementById(id); }
+
+function show(id){
+  ["s-intro","s-quiz","s-result"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQ(){
+  const q = QUESTIONS[idx];
+  $("qnum").textContent = String(idx+1).padStart(2,"0");
+  $("qindex").textContent = "Q " + String(idx+1).padStart(2,"0");
+  $("qtext").textContent = q.q;
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("back").disabled = (idx === 0);
+
+  const box = $("options");
+  box.innerHTML = "";
+  q.o.forEach(function(item, i){
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="k">' + "ABCD"[i] + '</span><span>' + item[0] + '</span>';
+    btn.onclick = function(){
+      if(locked) return;
+      locked = true;
+      btn.classList.add("picked");
+      setTimeout(function(){
+        answers[idx] = item[1];
+        locked = false;
+        if(idx === QUESTIONS.length - 1){ finish(); }
+        else { idx++; renderQ(); }
+      }, 170);
+    };
+    box.appendChild(btn);
+  });
+
+  const card = $("qcard");
+  card.classList.remove("anim");
+  void card.offsetWidth;
+  card.classList.add("anim");
+}
+
+function compute(){
+  const s = [0,0,0,0], pos = [0,0,0,0];
+  const max = [0,0,0,0];
+  QUESTIONS.forEach(function(q){ max[q.d] += 2; });
+  answers.forEach(function(v, i){
+    if(v === undefined) return;
+    s[QUESTIONS[i].d] += v;
+    if(v > 0) pos[QUESTIONS[i].d]++;
+  });
+
+  let code = 0;
+  for(let k = 0; k < 4; k++){
+    let score = s[k];
+    if(score === 0){ score = pos[k] * 2 >= QUESTIONS.filter(function(q){return q.d===k;}).length ? 1 : -1; }
+    if(score > 0) code |= (1 << k);
+  }
+
+  let ratio = 0;
+  for(let k = 0; k < 4; k++){ ratio += Math.min(1, Math.abs(s[k]) / (max[k] || 1)); }
+  ratio /= 4;
+
+  return { code: code, fit: Math.round(78 + ratio * 20), scores: s };
+}
+
+function avatarSrc(id){
+  return (window.AVATARS && AVATARS[id]) || "";
+}
+
+function portraitSrc(id){
+  return (window.PORTRAITS && PORTRAITS[id]) || "";
+}
+
+/* ===== 角色小档案 ===== */
+function openChar(key){
+  const c = CHARS[key];
+  if(!c) return;
+  const img = $("cmImg");
+  img.src = portraitSrc(key);
+  img.alt = c.name;
+  $("cmName").textContent = c.name;
+  $("cmTag").textContent = "「" + c.tag + "」";
+  $("cmKws").innerHTML = c.kws.map(function(k){ return "<span>" + k + "</span>"; }).join("");
+  $("cmDesc").textContent = c.desc;
+  $("cmMate").textContent = c.mate;
+  $("cmRival").textContent = c.rival;
+  $("charModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+function closeChar(){
+  $("charModal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+$("cmClose").onclick = closeChar;
+$("charModal").onclick = function(e){ if(e.target.id === "charModal") closeChar(); };
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeChar(); });
+
+function finish(){
+  const r = compute();
+  const id = TYPE_ORDER[r.code] || "xiaoxin";
+  const c = CHARS[id];
+  const f = PROFILE[id] || PROFILE.xiaoxin;
+  const tv = TRAITS[id] || TRAITS.xiaoxin;
+  last = { id: id, fit: r.fit };
+
+  $("rNo").textContent = "档案 " + String(Object.keys(CHARS).indexOf(id) + 1).padStart(2, "0");
+  $("rName").textContent = c.name;
+  $("rTag").textContent = "「" + c.tag + "」";
+  $("rFit").textContent = r.fit + "%";
+  $("rChips").innerHTML = c.kws.map(function(k){ return "<span>" + k + "</span>"; }).join("");
+  $("rDesc").textContent = c.desc;
+  $("rInner").textContent = f.inner;
+  $("rSocial").textContent = f.social;
+  $("rGrowth").textContent = f.growth;
+  $("rGood").innerHTML = c.good.map(function(k){ return "<li>" + k + "</li>"; }).join("");
+  $("rBad").innerHTML = c.bad.map(function(k){ return "<li>" + k + "</li>"; }).join("");
+  $("rMate").textContent = c.mate;
+  $("rRival").textContent = c.rival;
+  $("rMateNote").textContent = f.mateNote;
+  $("rRivalNote").textContent = f.rivalNote;
+
+  $("rTraits").innerHTML = TRAIT_NAMES.map(function(name, i){
+    return '<div class="trait"><span class="trait-name">' + name + '</span>' +
+      '<span class="trait-track"><i class="trait-fill" data-w="' + tv[i] + '"></i></span>' +
+      '<span class="trait-num">' + tv[i] + '%</span></div>';
+  }).join("");
+
+  const av = $("rAvatar");
+  av.classList.remove("lit");
+  av.alt = c.name;
+  av.src = portraitSrc(id);
+
+  show("s-result");
+  const bar = $("rFitBar");
+  bar.style.width = "0%";
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      bar.style.width = Math.max(12, (r.fit - 70) / 30 * 100) + "%";
+      av.classList.add("lit");
+      document.querySelectorAll("#rTraits .trait-fill").forEach(function(el, i){
+        el.style.transitionDelay = (i * 45) + "ms";
+        el.style.width = el.getAttribute("data-w") + "%";
+      });
+    });
+  });
+}
+
+/* ============ 分享卡 ============ */
+function roundRect(x, a, b, w, h, rad){
+  x.beginPath();
+  x.moveTo(a + rad, b);
+  x.arcTo(a + w, b, a + w, b + h, rad);
+  x.arcTo(a + w, b + h, a, b + h, rad);
+  x.arcTo(a, b + h, a, b, rad);
+  x.arcTo(a, b, a + w, b, rad);
+  x.closePath();
+}
+
+function wrapCanvas(x, text, maxWidth, maxLines){
+  const chars = Array.from(text || "");
+  const lines = [];
+  let line = "";
+  for(let i = 0; i < chars.length; i++){
+    const test = line + chars[i];
+    if(x.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = chars[i];
+      if(lines.length === maxLines - 1){
+        const rest = chars.slice(i).join("");
+        let tail = rest;
+        while(tail && x.measureText(tail + "…").width > maxWidth) tail = tail.slice(0, -1);
+        lines.push(tail + "…");
+        return lines;
+      }
+    } else {
+      line = test;
+    }
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+
+function drawContained(x, img, bx, by, bw, bh){
+  if(!img || !img.naturalWidth || !img.naturalHeight) return;
+  const ratio = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+  const w = img.naturalWidth * ratio, h = img.naturalHeight * ratio;
+  x.drawImage(img, bx + (bw - w) / 2, by + (bh - h) / 2, w, h);
+}
+
+function drawCard(id, fit){
+  return new Promise(function(resolve){
+    const W = 750, H = 1025;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const x = cv.getContext("2d");
+    const c = CHARS[id];
+    const tv = TRAITS[id] || TRAITS.xiaoxin;
+    const no = String(Object.keys(CHARS).indexOf(id) + 1).padStart(2, "0");
+    const FONT = function(w, s){ return w + " " + s + 'px "PingFang SC","Microsoft YaHei",sans-serif'; };
+
+    function paint(){
+      x.fillStyle = "#FFF7F0"; x.fillRect(0, 0, W, H);
+      const blobs = [[105,145,180,"rgba(255,211,222,.62)"],[665,180,190,"rgba(255,232,190,.55)"],[100,920,180,"rgba(255,214,224,.5)"],[665,915,165,"rgba(255,224,199,.55)"]];
+      blobs.forEach(function(b){
+        const g = x.createRadialGradient(b[0],b[1],0,b[0],b[1],b[2]);
+        g.addColorStop(0, b[3]); g.addColorStop(1, "rgba(255,255,255,0)");
+        x.fillStyle = g; x.beginPath(); x.arc(b[0],b[1],b[2],0,Math.PI*2); x.fill();
+      });
+
+      x.strokeStyle = "#FFD3DE"; x.lineWidth = 5;
+      roundRect(x, 30, 30, W-60, H-60, 34); x.stroke();
+
+      x.textAlign = "center";
+      x.fillStyle = "#C98FA0";
+      x.font = FONT(600, 22);
+      x.fillText("春 日 部 · 人 格 档 案", W/2, 82);
+
+      /* 主人物档案 */
+      const hx = 55, hy = 108, hw = W - 110, hh = 300;
+      const g2 = x.createLinearGradient(hx, hy, hx+hw, hy+hh);
+      g2.addColorStop(0, "#FFAFC1"); g2.addColorStop(1, "#F56B84");
+      x.fillStyle = g2; roundRect(x, hx, hy, hw, hh, 32); x.fill();
+
+      x.fillStyle = "rgba(255,255,255,.14)";
+      x.beginPath(); x.arc(650, 132, 98, 0, Math.PI*2); x.fill();
+      x.beginPath(); x.arc(94, 380, 88, 0, Math.PI*2); x.fill();
+
+      x.fillStyle = "rgba(255,255,255,.92)";
+      roundRect(x, 84, 136, 230, 232, 70); x.fill();
+      x.strokeStyle = "rgba(255,255,255,.92)"; x.lineWidth = 2;
+      x.beginPath(); x.arc(199, 252, 92, 0, Math.PI*2); x.stroke();
+      drawContained(x, avatarImg, 94, 147, 210, 210);
+
+      x.textAlign = "left";
+      x.fillStyle = "rgba(255,255,255,.86)";
+      x.font = FONT(700, 18);
+      x.fillText("档 案 编 号   " + no, 345, 157);
+
+      x.fillStyle = "#FFFFFF";
+      x.font = FONT(800, 50);
+      x.fillText(c.name, 343, 219);
+
+      x.fillStyle = "rgba(255,255,255,.96)";
+      x.font = FONT(700, 21);
+      const tagLines = wrapCanvas(x, c.tag, 344, 2);
+      tagLines.forEach(function(line, i){ x.fillText(line, 345, 263 + i*31); });
+
+      x.fillStyle = "rgba(255,255,255,.82)";
+      x.font = FONT(600, 17);
+      const kwLines = wrapCanvas(x, c.kws.join("  ·  "), 338, 2);
+      kwLines.forEach(function(line, i){ x.fillText(line, 345, 328 + i*25); });
+
+      /* 相似度 */
+      x.textAlign = "left";
+      x.fillStyle = "#9B888F";
+      x.font = FONT(700, 19);
+      x.fillText("和这个角色的相似度", 82, 451);
+      x.textAlign = "right";
+      x.fillStyle = "#E8506A";
+      x.font = FONT(800, 27);
+      x.fillText(fit + "%", 668, 451);
+      x.textAlign = "left";
+      x.fillStyle = "#FFE1E9";
+      roundRect(x, 82, 466, 586, 12, 6); x.fill();
+      x.fillStyle = "#FF6F87";
+      roundRect(x, 82, 466, Math.max(34, 586 * Math.min(1, Math.max(0, (fit-70)/30))), 12, 6); x.fill();
+
+      /* 十项坐标 */
+      x.fillStyle = "rgba(255,255,255,.8)";
+      roundRect(x, 62, 508, W-124, 296, 24); x.fill();
+      x.strokeStyle = "#FFDDE5"; x.lineWidth = 2;
+      roundRect(x, 62, 508, W-124, 296, 24); x.stroke();
+
+      x.fillStyle = "#5D484F";
+      x.font = FONT(800, 20);
+      x.fillText("你 的 人 格 坐 标", 86, 542);
+      x.textAlign = "right";
+      x.fillStyle = "#B09EA4";
+      x.font = FONT(600, 15);
+      x.fillText("越靠右，特质越突出", 660, 542);
+
+      const columns = [86, 388];
+      const rows = [576, 618, 660, 702, 744];
+      tv.forEach(function(v, i){
+        const cx = columns[i < 5 ? 0 : 1];
+        const cy = rows[i % 5];
+        x.textAlign = "left";
+        x.fillStyle = "#6E585E";
+        x.font = FONT(700, 15);
+        x.fillText(TRAIT_NAMES[i], cx, cy);
+        x.textAlign = "right";
+        x.fillStyle = "#D17A8C";
+        x.font = FONT(800, 14);
+        x.fillText(v + "%", cx + 252, cy);
+        x.fillStyle = "#FFE9EF";
+        roundRect(x, cx, cy + 10, 204, 8, 4); x.fill();
+        x.fillStyle = "#FF7189";
+        roundRect(x, cx, cy + 10, Math.max(7, 204 * v / 100), 8, 4); x.fill();
+      });
+
+      /* 关系 */
+      x.strokeStyle = "rgba(255,211,222,.95)"; x.lineWidth = 2;
+      x.beginPath(); x.moveTo(92, 824); x.lineTo(658, 824); x.stroke();
+
+      x.textAlign = "center";
+      x.fillStyle = "#A89AA0";
+      x.font = FONT(700, 18);
+      x.fillText("最 合 得 来", 222, 858);
+      x.fillText("最 容 易 吵 起 来", 528, 858);
+      x.fillStyle = "#4A3A3F";
+      x.font = FONT(800, 24);
+      x.fillText(c.mate, 222, 892);
+      x.fillText(c.rival, 528, 892);
+
+      x.fillStyle = "#B9A8AE";
+      x.font = FONT(600, 19);
+      x.fillText("测出你是小新里的谁", W/2, 950);
+      x.fillStyle = "#CDBCC2";
+      x.font = FONT(500, 16);
+      x.fillText("娱乐向测试 · 结果仅供开心 · 与官方无关", W/2, 980);
+
+      resolve(cv.toDataURL("image/png"));
+    }
+
+    const avatarImg = new Image();
+    const src = portraitSrc(id);
+    if(!src){ paint(); return; }
+    avatarImg.onload = paint;
+    avatarImg.onerror = paint;
+    avatarImg.src = src;
+  });
+}
+
+/* ============ 绑定 ============ */
+$("start").onclick = function(){ idx = 0; answers = []; locked = false; renderQ(); show("s-quiz"); };
+$("back").onclick = function(){ if(idx > 0){ idx--; renderQ(); } };
+$("again").onclick = function(){ idx = 0; answers = []; locked = false; show("s-intro"); };
+$("share").onclick = function(){
+  if(!last) return;
+  $("share").textContent = "生成中…";
+  drawCard(last.id, last.fit).then(function(url){
+    $("cardImg").src = url;
+    $("download").href = url;
+    $("modal").classList.remove("hidden");
+    $("share").textContent = "生成分享卡";
+  });
+};
+$("closeModal").onclick = function(){ $("modal").classList.add("hidden"); };
+$("modal").onclick = function(e){ if(e.target.id === "modal") $("modal").classList.add("hidden"); };
+
+/* 初始化动态贴纸：只用这五位 */
+(function(){
+  const keys = ["xiaoxin","xiaobai","kazama","nini","masao"];
+  keys.forEach(function(k, i){
+    const el = document.querySelector(".sticker.s" + (i + 1));
+    if(el) el.src = avatarSrc(k);
+  });
+})();
+
+/* 初始化 */
+$("rosterTrack").innerHTML = (function(){
+  const list = Object.keys(CHARS).map(function(k){
+    return '<button type="button" class="chip" data-key="' + k + '">' + CHARS[k].name + '</button>';
+  }).join("");
+  return list + list;
+})();
+
+document.querySelectorAll("#rosterTrack .chip").forEach(function(el){
+  el.addEventListener("click", function(){ openChar(el.getAttribute("data-key")); });
+});
+</script>
+</body>
+</html>
